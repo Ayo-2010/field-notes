@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Notes · Capture it before it fades</title>
+<meta name="description" content="A glove-friendly, offline field notebook for trails, water, wildlife, weather, camp and gear notes.">
+<meta name="theme-color" content="#1f4d36">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#capture">Skip to new note</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="app">
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="presentation"><path d="M13 7v34M13 8h21l-5 8 5 8H13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      </span>
+      <div>
+        <p class="kicker">Trail log / offline first</p>
+        <h1>Field Notes</h1>
+      </div>
+    </div>
+    <div class="head-tools">
+      <span class="status" id="netStatus"><i aria-hidden="true"></i><span id="netLabel">Online</span></span>
+      <button class="tool-btn" id="installBtn" type="button" hidden>Install app</button>
+      <button class="tool-btn" id="gloveBtn" type="button" aria-pressed="false">Glove mode</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="capture" id="capture" aria-labelledby="captureTitle">
+      <div class="capture-head">
+        <p class="kicker">New entry</p>
+        <h2 id="captureTitle">What happened out there?</h2>
+        <p class="intro">Big targets, high contrast, no fiddly menus. Works without a signal.</p>
+      </div>
+      <form id="noteForm" novalidate>
+        <label class="field field-body">
+          <span>Note</span>
+          <textarea id="noteBody" rows="5" maxlength="500" placeholder="Wind shifted at the ridge, clouds stacking over the west face..." aria-describedby="bodyHelp"></textarea>
+          <span class="field-foot"><small id="bodyHelp">Up to 500 characters</small><small class="counter" id="counter">0 / 500</small></span>
+        </label>
+        <div class="field-pair">
+          <label class="field">
+            <span>Category</span>
+            <select id="category">
+              <option value="Trail">Trail</option>
+              <option value="Water">Water</option>
+              <option value="Wildlife">Wildlife</option>
+              <option value="Weather">Weather</option>
+              <option value="Camp">Camp</option>
+              <option value="Gear">Gear</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Place</span>
+            <input id="place" type="text" maxlength="60" placeholder="Ridge camp, north side" autocomplete="off">
+          </label>
+        </div>
+        <div class="capture-tools">
+          <button class="outline-btn" id="geoBtn" type="button" aria-pressed="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.4 6-10A6 6 0 0 0 4 8c0 4.6 6 10 6 10Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span id="geoLabel">Tag location</span>
+          </button>
+          <button class="outline-btn" id="voiceBtn" type="button" aria-pressed="false" hidden>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span id="voiceLabel">Dictate</span>
+          </button>
+        </div>
+        <p class="geo-note" id="geoNote" role="status" aria-live="polite"></p>
+        <button class="save-btn" id="saveBtn" type="submit">
+          <span>Save note</span>
+          <span class="save-hint" aria-hidden="true">Ctrl ↵</span>
+        </button>
+        <p class="form-message" id="formMessage" role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+
+    <section class="log" aria-labelledby="logTitle">
+      <div class="log-head">
+        <div>
+          <p class="kicker">Field log</p>
+          <h2 id="logTitle">All notes</h2>
+        </div>
+        <span class="count" id="noteCount">0 notes</span>
+      </div>
+      <div class="log-tools">
+        <label class="search">
+          <span class="visually-hidden">Search notes</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="Search notes, places, categories" autocomplete="off">
+        </label>
+        <div class="chips" id="filters" role="group" aria-label="Filter by category">
+          <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="Trail" aria-pressed="false">Trail</button>
+          <button type="button" class="chip" data-filter="Water" aria-pressed="false">Water</button>
+          <button type="button" class="chip" data-filter="Wildlife" aria-pressed="false">Wildlife</button>
+          <button type="button" class="chip" data-filter="Weather" aria-pressed="false">Weather</button>
+          <button type="button" class="chip" data-filter="Camp" aria-pressed="false">Camp</button>
+          <button type="button" class="chip" data-filter="Gear" aria-pressed="false">Gear</button>
+        </div>
+      </div>
+      <div class="note-list" id="noteList"></div>
+      <div class="empty" id="empty" hidden>
+        <span class="empty-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M13 7v34M13 8h21l-5 8 5 8H13" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        </span>
+        <h3 id="emptyTitle">The log is empty</h3>
+        <p id="emptyText">Add the first note before the details fade.</p>
+        <button class="outline-btn" id="emptyAction" type="button">Start a note</button>
+      </div>
+      <div class="log-foot">
+        <button class="link-btn" id="exportBtn" type="button">Export notes</button>
+        <button class="link-btn danger" id="clearBtn" type="button">Clear all notes</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Saved on this device. Available offline after the first load.</p>
+    <p class="mono">FIELD NOTES / 01</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toastText"></span>
+  <button id="toastAction" type="button" hidden>Undo</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
