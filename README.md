@@ -2,6 +2,14 @@
 
 A glove-friendly field notebook for trails, water, wildlife, weather, camp and gear notes. It installs as a PWA and keeps working offline.
 
+## Screenshots
+
+### Homepage
+![Homepage](./assets/screenshots/homepage.png)
+
+### Mobile view
+![Mobile view](./assets/screenshots/mobile.png)
+
 ## Features
 
 - Large touch targets and a glove mode that makes every control bigger
